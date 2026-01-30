@@ -1,0 +1,4 @@
+project_id = "fyvtrhettpzbnssajzfy"
+
+[functions.get-mapbox-token]
+verify_jwt = false

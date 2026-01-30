@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+
+/* Aegis Design System - Cinematic Glassmorphism */
+
+
+@layer base {
+  :root {
+    /* Base Dark Theme */
+    --background: 220 20% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 20% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 174 72% 56%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 174 72% 40%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 174 72% 56%;
+
+    --radius: 0.75rem;
+
+    /* Aegis Custom Tokens */
+    --glass-bg: 220 20% 12% / 0.6;
+    --glass-border: 210 40% 98% / 0.1;
+    --glass-blur: 20px;
+    
+    /* Risk Theme Colors */
+    --risk-low: 158 64% 52%;
+    --risk-medium: 45 93% 58%;
+    --risk-high: 0 84% 60%;
+    --risk-critical: 0 90% 50%;
+    
+    /* Calm Theme (Low Risk) */
+    --calm-primary: 174 72% 56%;
+    --calm-secondary: 199 89% 48%;
+    --calm-glow: 174 72% 56% / 0.3;
+    
+    /* Storm Theme (High Risk) */
+    --storm-primary: 15 90% 55%;
+    --storm-secondary: 0 84% 60%;
+    --storm-glow: 0 84% 60% / 0.4;
+    
+    /* Atmospheric Gradients */
+    --gradient-calm: linear-gradient(135deg, hsl(199 89% 20%) 0%, hsl(220 20% 8%) 50%, hsl(174 50% 15%) 100%);
+    --gradient-storm: linear-gradient(135deg, hsl(0 40% 15%) 0%, hsl(220 20% 6%) 50%, hsl(15 50% 12%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsl(var(--glass-bg)) 0%, hsl(220 20% 8% / 0.4) 100%);
+    
+    /* Glow Effects */
+    --glow-calm: 0 0 60px hsl(174 72% 56% / 0.4), 0 0 120px hsl(199 89% 48% / 0.2);
+    --glow-storm: 0 0 60px hsl(0 84% 60% / 0.4), 0 0 120px hsl(15 90% 55% / 0.2);
+    --glow-sos: 0 0 30px hsl(0 84% 60% / 0.8), 0 0 60px hsl(0 84% 60% / 0.4);
+    
+    /* Shadows */
+    --shadow-glass: 0 8px 32px hsl(220 20% 0% / 0.4), inset 0 1px 0 hsl(210 40% 98% / 0.05);
+    --shadow-elevated: 0 20px 60px hsl(220 20% 0% / 0.5);
+    
+    /* Sidebar (keep existing) */
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 174 72% 56%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 174 72% 56%;
+  }
+
+  /* Storm Theme Class */
+  .theme-storm {
+    --primary: 15 90% 55%;
+    --accent: 0 84% 60%;
+    --ring: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass Panel Component */
+  .glass-panel {
+    @apply relative overflow-hidden;
+    background: linear-gradient(
+      135deg,
+      hsl(220 20% 12% / 0.7) 0%,
+      hsl(220 20% 8% / 0.5) 100%
+    );
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid hsl(210 40% 98% / 0.1);
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .glass-panel::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(
+      135deg,
+      hsl(210 40% 98% / 0.05) 0%,
+      transparent 50%
+    );
+  }
+  
+  /* Glow Effects */
+  .glow-calm {
+    box-shadow: var(--glow-calm);
+  }
+  
+  .glow-storm {
+    box-shadow: var(--glow-storm);
+  }
+  
+  .glow-sos {
+    box-shadow: var(--glow-sos);
+  }
+  
+  /* Risk Level Badges */
+  .risk-low {
+    @apply bg-[hsl(var(--risk-low))] text-background;
+  }
+  
+  .risk-medium {
+    @apply bg-[hsl(var(--risk-medium))] text-background;
+  }
+  
+  .risk-high {
+    @apply bg-[hsl(var(--risk-high))] text-white;
+  }
+  
+  .risk-critical {
+    @apply bg-[hsl(var(--risk-critical))] text-white;
+  }
+  
+  /* Animated Background */
+  .animated-bg {
+    @apply fixed inset-0 -z-10;
+    background: var(--gradient-calm);
+    transition: background 1s ease-in-out;
+  }
+  
+  .theme-storm .animated-bg {
+    background: var(--gradient-storm);
+  }
+  
+  /* Orbitron Headings */
+  .heading-display {
+    font-family: 'Orbitron', sans-serif;
+    @apply font-bold tracking-wider;
+  }
+  
+  /* SOS Button Pulse */
+  .sos-pulse {
+    animation: sos-pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes sos-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(0 84% 60% / 0.6), 0 0 40px hsl(0 84% 60% / 0.3);
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(0 84% 60% / 0.8), 0 0 80px hsl(0 84% 60% / 0.5);
+      transform: scale(1.05);
+    }
+  }
+  
+  /* Scroll Indicator */
+  .scroll-indicator {
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+  
+  @keyframes scroll-bounce {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(10px);
+      opacity: 0.5;
+    }
+  }
+  
+  /* Map Container Transition */
+  .map-transition {
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Particle Effect */
+  .particles {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+  }
+  
+  .particle {
+    @apply absolute w-1 h-1 bg-primary/30 rounded-full;
+    animation: float 15s infinite ease-in-out;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(100vh) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(100px) rotate(720deg);
+      opacity: 0;
+    }
+  }
+}
+
+@layer utilities {
+  /* Text Glow */
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.3);
+  }
+  
+  .text-glow-storm {
+    text-shadow: 0 0 20px hsl(0 84% 60% / 0.5), 0 0 40px hsl(15 90% 55% / 0.3);
+  }
+  
+  /* Hide scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
